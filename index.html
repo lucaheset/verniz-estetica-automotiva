@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verniz, projeto demonstrativo</title>
+<meta name="description" content="Página de exemplo de uma estética automotiva fictícia.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("mov")</script>
+<style>
+:root { --black:#0b0b0b; --white:#fff; --soft:#f3f3f3; --mute:#6b6b6d; --line:#d4d4d4; --shade:rgb(0 0 0 / .72); --font:"Archivo",system-ui,sans-serif; --pad:clamp(16px,4vw,64px); }
+*,*::before,*::after { box-sizing:border-box; }
+html,body { overflow-x:clip; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--white); color:var(--black); font:400 1.0625rem/1.5 var(--font); -webkit-font-smoothing:antialiased; }
+img { display:block; width:100%; height:100%; object-fit:cover; }
+h1,h2,p { margin:0; }
+h1,h2 { font-weight:850; font-stretch:125%; text-transform:uppercase; line-height:.9; letter-spacing:-.025em; overflow-wrap:break-word; text-wrap:balance; }
+h1 { font-size:clamp(2.75rem,8.4vw,10rem); }
+h2 { font-size:clamp(2.125rem,6vw,6.5rem); }
+a { color:inherit; text-underline-offset:.2em; }
+:focus-visible { outline:3px solid currentColor; outline-offset:3px; }
+.demo { padding:8px var(--pad); background:var(--black); color:var(--white); font-size:.875rem; text-align:center; }
+.btn { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 30px; border:0; border-radius:99px; background:var(--black); color:var(--white); font:600 1rem/1 var(--font); text-decoration:none; white-space:nowrap; cursor:pointer; transition:opacity .2s,transform .12s; }
+.btn:hover { opacity:.82; } .btn:active { transform:scale(.98); }
+.btn.light { background:var(--white); color:var(--black); }
+.shot { position:relative; display:flex; flex-direction:column; color:var(--white); background:var(--black); isolation:isolate; overflow:hidden; }
+.shot > img { position:absolute; inset:0; z-index:-2; }
+.shot::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(to top,var(--shade),transparent 62%); }
+.hero { min-height:min(calc(100svh - 38px),1100px); }
+.hero > img { object-position:20% 40%; scale:-1 1; }
+.nav { display:flex; justify-content:space-between; align-items:center; padding:20px var(--pad); }
+.brand { font-weight:850; font-stretch:125%; font-size:1.375rem; letter-spacing:-.02em; text-decoration:none; }
+.nav a:last-child { display:inline-flex; align-items:center; min-height:44px; font-weight:600; }
+.hero-text { margin-top:auto; padding:0 var(--pad) clamp(28px,4vw,56px); display:grid; gap:28px; }
+.hero-text div { max-width:30rem; font-size:1.1875rem; line-height:1.4; }
+.hero-text .btn { margin-top:20px; }
+.services { padding:clamp(64px,9vw,136px) var(--pad); max-width:1760px; margin-inline:auto; }
+.pick { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(32px,5vw,88px); margin-top:clamp(32px,5vw,72px); }
+fieldset { border:0; margin:0; padding:0; min-width:0; position:relative; }
+legend { padding:0; color:var(--mute); }
+fieldset input { position:absolute; opacity:0; width:1px; height:1px; }
+.list label { display:block; padding:18px 0; border-bottom:1px solid var(--line); font-size:clamp(1.5rem,2.5vw,2.75rem); font-weight:750; font-stretch:112%; line-height:1.05; letter-spacing:-.02em; color:#767678; cursor:pointer; transition:color .2s; }
+.list label:hover, .list input:checked + label { color:var(--black); }
+.list input:checked + label { border-color:var(--black); box-shadow:inset 0 -2px var(--black); }
+input:focus-visible + label { outline:3px solid var(--black); outline-offset:3px; }
+.sizes { margin-top:36px; }
+.sizes div { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.sizes label { display:inline-flex; align-items:center; min-height:48px; padding:0 24px; border-radius:99px; background:var(--soft); font-weight:600; cursor:pointer; }
+.sizes label:hover { background:var(--line); }
+.sizes input:checked + label { background:var(--black); color:var(--white); }
+.view { min-width:0; }
+.pics { position:relative; aspect-ratio:4/3; background:var(--soft); overflow:hidden; }
+.pics img { position:absolute; inset:0; opacity:0; transition:opacity .45s; }
+.pics img.on { opacity:1; }
+.result { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:20px 40px; align-items:end; margin-top:24px; }
+.result p { max-width:34ch; }
+.time { color:var(--mute); }
+.price { font-size:clamp(2.5rem,5vw,5rem); font-weight:850; font-stretch:112%; line-height:.9; letter-spacing:-.03em; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.send { grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; }
+.wide { min-height:min(92svh,1000px); justify-content:flex-end; padding:clamp(28px,5vw,72px) var(--pad); }
+.wide .btn { align-self:flex-start; margin-top:32px; }
+.wide h2 { font-size:clamp(2.375rem,8vw,9rem); max-width:12ch; }
+.faq { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(32px,5vw,88px); padding:clamp(64px,9vw,136px) var(--pad); max-width:1760px; margin-inline:auto; }
+.faq h2 { font-size:clamp(2rem,3.9vw,4.25rem); }
+details { border-bottom:1px solid var(--line); }
+summary { display:flex; justify-content:space-between; gap:24px; padding:22px 0; font-size:1.25rem; font-weight:650; cursor:pointer; list-style:none; }
+summary::-webkit-details-marker { display:none; }
+summary::after { content:"+"; font-weight:400; font-size:1.75rem; line-height:1; }
+details[open] summary::after { content:"−"; }
+details p { padding:0 48px 24px 0; max-width:60ch; color:#48484a; }
+footer { padding:32px var(--pad); font-size:.875rem; color:var(--mute); }
+
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.line { display:block; overflow:hidden; padding-top:.2em; margin-top:-.2em; }
+.line > span { display:block; }
+.shine, .lamp, .dirt, .hint { display:none; }
+.grow { position:relative; }
+.mov .shine, .mov .lamp { display:block; position:absolute; z-index:-2; pointer-events:none; mix-blend-mode:overlay; }
+/* abertura: o farol pisca, acende e a luz corre na lataria */
+.mov .hero > img { animation:ignite 2s linear both; translate:0 var(--drift,0); }
+@keyframes ignite { 0%,14% { filter:brightness(.03); } 16% { filter:brightness(.75); } 20% { filter:brightness(.06); } 27% { filter:brightness(.06); } 29% { filter:brightness(.9); } 34% { filter:brightness(.22); } 100% { filter:brightness(1); } }
+.mov .shine { inset:-20% auto -20% 0; width:38%; background:linear-gradient(90deg,transparent,rgb(255 255 255 / .95) 50%,transparent); transform:translateX(-120%) skewX(-18deg); animation:sweep 1.9s 1.3s cubic-bezier(.45,0,.3,1) both; }
+@keyframes sweep { to { transform:translateX(330%) skewX(-18deg); } }
+.mov .lamp { left:0; top:0; width:44vw; height:44vw; margin:-22vw 0 0 -22vw; border-radius:50%; background:radial-gradient(circle,rgb(255 255 255 / .9),transparent 68%); opacity:0; transition:opacity .5s; }
+.mov .hero .line > span { animation:rise 1s calc(.75s + var(--i)*.11s) cubic-bezier(.16,1,.3,1) both; }
+.mov .hero-text div { animation:fade .8s 1.35s ease-out both; }
+@keyframes rise { from { transform:translateY(110%); } }
+@keyframes fade { from { opacity:0; transform:translateY(16px); } }
+/* titulos e listas entram no scroll */
+.mov .in .line > span { transform:translateY(110%); transition:transform .9s calc(var(--i)*.1s) cubic-bezier(.16,1,.3,1); }
+.mov .in.go .line > span { transform:none; }
+.mov .step { opacity:0; transform:translateY(28px); transition:opacity .7s calc(var(--i)*.08s) ease-out,transform .7s calc(var(--i)*.08s) cubic-bezier(.16,1,.3,1); }
+.mov .go .step, .mov .step.go { opacity:1; transform:none; }
+/* troca de foto em circulo, como a politriz */
+.mov .pics img { transition:none; }
+.mov .pics img.old { opacity:1; }
+.mov .pics img.on { z-index:1; animation:buff .85s cubic-bezier(.65,0,.2,1) both; }
+@keyframes buff { from { clip-path:circle(0 at 22% 70%); } to { clip-path:circle(135% at 22% 70%); } }
+.mov .list label { transition:color .2s,padding-left .35s cubic-bezier(.16,1,.3,1); }
+.mov .list input:checked + label { padding-left:14px; }
+/* a foto cresce ate ocupar a tela: comeca ao aparecer e termina sozinha */
+.mov .grow { background:var(--black); }
+.mov .grow .wide > img { clip-path:inset(24% 30%); transform:scale(1.22); transition:clip-path 1.5s cubic-bezier(.65,0,.15,1),transform 1.9s cubic-bezier(.3,0,.1,1); }
+.mov .grow .line { overflow:visible; }
+.mov .grow .line > span { opacity:0; transform:translateX(var(--from)); transition:transform 1.4s calc(.15s + var(--i)*.12s) cubic-bezier(.16,1,.3,1),opacity .5s calc(.15s + var(--i)*.12s); }
+.mov .grow.go .wide > img { clip-path:inset(0); transform:none; }
+.mov .grow.go .line > span { opacity:1; transform:none; }
+/* carro sujo */
+.mov .wash { cursor:crosshair; touch-action:pan-y; }
+.mov .dirt { display:block; position:absolute; inset:0; width:100%; height:100%; z-index:-1; transition:opacity 1s; }
+.mov .hint { display:block; margin-bottom:20px; font-size:1.1875rem; font-weight:600; }
+.wash.clean .dirt { opacity:0; }
+.mov .wash .shine { animation:none; }
+.mov .wash.clean .shine { animation:sweep 1.5s .3s cubic-bezier(.45,0,.3,1) both; }
+@supports (interpolate-size:allow-keywords) { :root { interpolate-size:allow-keywords; } details::details-content { height:0; overflow:clip; transition:height .4s cubic-bezier(.16,1,.3,1),content-visibility .4s allow-discrete; } details[open]::details-content { height:auto; } }
+@media (max-width:900px) { .pick,.faq { grid-template-columns:minmax(0,1fr); } .hero-text { gap:20px; } h1 { font-size:13vw; } .hero > img { object-position:32% 40%; scale:none; } .result { grid-template-columns:minmax(0,1fr); } .list label { padding:14px 0; } }
+@media (prefers-reduced-motion:reduce) { *,*::before { animation:none!important; transition:none!important; } html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<p class="demo">Projeto demonstrativo. Empresa, serviços e preços fictícios.</p>
+<header class="shot hero">
+  <img src="https://images.unsplash.com/photo-1532268116505-8c59cc37d2e6?auto=format&fit=crop&w=1600&q=80" srcset="https://images.unsplash.com/photo-1532268116505-8c59cc37d2e6?auto=format&fit=crop&w=900&q=80 900w, https://images.unsplash.com/photo-1532268116505-8c59cc37d2e6?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1532268116505-8c59cc37d2e6?auto=format&fit=crop&w=2400&q=80 2400w" sizes="100vw" alt="Farol aceso de um carro dourado saindo do escuro" fetchpriority="high">
+  <i class="shine"></i><i class="lamp"></i>
+  <nav class="nav"><a class="brand" href="#">Verniz</a><a href="#servicos">Serviços e preços</a></nav>
+  <div class="hero-text">
+    <h1 aria-label="Brilho de carro novo"><span class="line"><span style="--i:0">Brilho</span></span><span class="line"><span style="--i:1">de carro</span></span><span class="line"><span style="--i:2">novo</span></span></h1>
+    <div><p>Lavagem, polimento e proteção, um carro por vez.</p><a class="btn light" href="#servicos">Ver quanto custa</a></div>
+  </div>
+</header>
+<main>
+<section class="services" id="servicos">
+  <h2 class="in"><span class="line"><span style="--i:0">Escolha o trato</span></span></h2>
+  <div class="pick">
+    <div>
+      <fieldset class="list"><legend>Serviço</legend>
+<input type="radio" name="servico" id="s-lavagem" value="lavagem" checked><label for="s-lavagem">Lavagem detalhada</label>
+<input type="radio" name="servico" id="s-interna" value="interna"><label for="s-interna">Higienização interna</label>
+<input type="radio" name="servico" id="s-polimento" value="polimento"><label for="s-polimento">Polimento técnico</label>
+<input type="radio" name="servico" id="s-vitrificacao" value="vitrificacao"><label for="s-vitrificacao">Vitrificação</label>
+      </fieldset>
+      <fieldset class="sizes"><legend>Tamanho do carro</legend><div>
+        <input type="radio" name="porte" id="p0" value="0" checked><label for="p0">Hatch</label>
+        <input type="radio" name="porte" id="p1" value="1"><label for="p1">Sedã</label>
+        <input type="radio" name="porte" id="p2" value="2"><label for="p2">SUV</label></div>
+      </fieldset>
+    </div>
+    <div class="view">
+      <div class="pics">
+<img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1600&q=80" srcset="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80 900w, https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=2400&q=80 2400w" sizes="(min-width: 900px) 58vw, 100vw" alt="Carro preto coberto de espuma durante a lavagem" data-pic="lavagem" class="on">
+<img src="https://images.unsplash.com/photo-1771491237218-cbd4a707497e?auto=format&fit=crop&w=1600&q=80" srcset="https://images.unsplash.com/photo-1771491237218-cbd4a707497e?auto=format&fit=crop&w=900&q=80 900w, https://images.unsplash.com/photo-1771491237218-cbd4a707497e?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1771491237218-cbd4a707497e?auto=format&fit=crop&w=2400&q=80 2400w" sizes="(min-width: 900px) 58vw, 100vw" alt="Mão com luva limpando o painel de um carro com pincel" data-pic="interna">
+<img src="https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?auto=format&fit=crop&w=1600&q=80" srcset="https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?auto=format&fit=crop&w=900&q=80 900w, https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?auto=format&fit=crop&w=2400&q=80 2400w" sizes="(min-width: 900px) 58vw, 100vw" alt="Politriz trabalhando no capô de um carro azul" data-pic="polimento">
+<img src="https://images.unsplash.com/photo-1485291571150-772bcfc10da5?auto=format&fit=crop&w=1600&q=80" srcset="https://images.unsplash.com/photo-1485291571150-772bcfc10da5?auto=format&fit=crop&w=900&q=80 900w, https://images.unsplash.com/photo-1485291571150-772bcfc10da5?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1485291571150-772bcfc10da5?auto=format&fit=crop&w=2400&q=80 2400w" sizes="(min-width: 900px) 58vw, 100vw" alt="Silhueta de um sedã preto com a luz marcando a lataria" data-pic="vitrificacao">
+      </div>
+      <p class="sr" id="fala" aria-live="polite"></p>
+      <div class="result">
+        <div><p id="texto">Carroceria, rodas, vidros e caixas de roda, tudo à mão.</p><p class="time" id="tempo">Fica pronto em 3 horas</p></div>
+        <p class="price" id="preco">R$ 120</p>
+        <div class="send"><button class="btn" type="button" id="copiar">Copiar pedido de horário</button><span id="aviso"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="grow"><section class="shot wide">
+  <img src="https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?auto=format&fit=crop&w=1600&q=80" srcset="https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?auto=format&fit=crop&w=900&q=80 900w, https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?auto=format&fit=crop&w=2400&q=80 2400w" sizes="100vw" alt="Mãos trabalhando no farol de um carro cinza" loading="lazy">
+  <h2><span class="line"><span style="--i:0;--from:38vw">Feito à mão.</span></span><span class="line"><span style="--i:1;--from:-38vw">Sem pressa.</span></span></h2>
+</section></div>
+<section class="faq">
+  <h2 class="in"><span class="line"><span style="--i:0">Antes de</span></span><span class="line"><span style="--i:1">trazer</span></span><span class="line"><span style="--i:2">o carro</span></span></h2>
+  <div>
+<details class="step" style="--i:0"><summary>Preciso marcar horário?</summary><p>Sim. Cada carro tem o dia reservado, e a vaga é confirmada por mensagem.</p></details>
+<details class="step" style="--i:1"><summary>O preço pode mudar?</summary><p>O valor da página é uma estimativa. O final sai depois de ver o carro de perto.</p></details>
+<details class="step" style="--i:2"><summary>Posso esperar no local?</summary><p>Na lavagem, sim. Nos outros serviços, o carro fica com a gente.</p></details>
+<details class="step" style="--i:3"><summary>O que tirar do carro antes?</summary><p>Objetos pessoais, cadeirinha e tudo que estiver no porta-malas.</p></details>
+  </div>
+</section>
+<section class="shot wide wash">
+  <img src="https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=1600&q=80" srcset="https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=900&q=80 900w, https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=2400&q=80 2400w" sizes="100vw" alt="Traseira de um carro esportivo vermelho com gotas de água na lataria" loading="lazy">
+  <i class="shine"></i><canvas class="dirt" aria-hidden="true"></canvas>
+  <p class="hint">Passe o mouse e limpe o carro</p>
+  <h2 class="in"><span class="line"><span style="--i:0">Seu carro</span></span><span class="line"><span style="--i:1">merece</span></span></h2>
+  <a class="btn light" href="#servicos">Montar meu pedido</a>
+</section>
+</main>
+<footer>Fotos no Unsplash: <a href="https://unsplash.com/photos/unpaired-headlight-with-black-background-zSJ5DiS9e7o">Jonathan Gallegos</a>, <a href="https://unsplash.com/photos/man-in-black-t-shirt-and-black-pants-doing-water-splash-on-black-coupe-during-daytime-eP8h7YVhFHk">Brad Starkey</a>, <a href="https://unsplash.com/photos/person-polishing-a-blue-cars-hood-with-an-orbital-buffer-iXpjQNP__EQ">Luay Barani</a>, <a href="https://unsplash.com/photos/a-man-waxing-the-hood-of-a-car-dlJelFmdpOc">Deniz Demirci</a>, <a href="https://unsplash.com/photos/black-sedan-FMbWFDiVRPs">Samuele Errico Piccarini</a>, <a href="https://unsplash.com/photos/red-sports-car-tmAynVA_ihE">Yuvraj Singh</a>.</footer>
+<script>
+const dados = {"lavagem": {"nome": "Lavagem detalhada", "texto": "Carroceria, rodas, vidros e caixas de roda, tudo à mão.", "tempo": "3 horas", "preco": [120, 140, 170]}, "interna": {"nome": "Higienização interna", "texto": "Bancos, teto, carpete e cada canto do painel.", "tempo": "1 dia", "preco": [350, 390, 450]}, "polimento": {"nome": "Polimento técnico", "texto": "Tira riscos leves e devolve o reflexo da pintura.", "tempo": "2 dias", "preco": [600, 680, 790]}, "vitrificacao": {"nome": "Vitrificação", "texto": "Camada de proteção para o brilho durar mais.", "tempo": "3 dias", "preco": [1200, 1350, 1600]}};
+const $ = (s) => document.querySelector(s);
+const escolha = () => { const k = $('[name=servico]:checked').value, p = $('[name=porte]:checked'); return { k, s: dados[k], preco: 'R$ ' + dados[k].preco[p.value].toLocaleString('pt-BR'), porte: p.nextElementSibling.textContent }; };
+const mov = document.documentElement.classList.contains('mov');
+const reais = (n) => 'R$ ' + n.toLocaleString('pt-BR');
+let valor = 120, conta = 0;
+function contar(fim) {
+  cancelAnimationFrame(conta);
+  const ini = valor, t0 = performance.now();
+  if (!mov || ini === fim) { valor = fim; $('#preco').textContent = reais(fim); return; }
+  (function passo(t) {
+    const p = Math.min(1, Math.max(0, (t - t0) / 650)), e = 1 - (1 - p) ** 4;
+    valor = Math.round(ini + (fim - ini) * e); $('#preco').textContent = reais(valor);
+    if (p < 1) conta = requestAnimationFrame(passo);
+  })(t0);
+}
+function atualizar() {
+  const { k, s, preco } = escolha();
+  const antes = $('[data-pic].on'), agora = $(`[data-pic="${k}"]`);
+  if (antes !== agora) { document.querySelectorAll('[data-pic]').forEach((i) => i.classList.remove('old', 'on')); antes.classList.add('old'); agora.classList.add('on'); }
+  $('#texto').textContent = s.texto; $('#tempo').textContent = 'Fica pronto em ' + s.tempo; contar(dados[k].preco[$('[name=porte]:checked').value]); $('#aviso').textContent = '';
+}
+document.querySelectorAll('input[type=radio]').forEach((r) => r.addEventListener('change', () => { atualizar(); const { s, preco } = escolha(); $('#fala').textContent = `${s.nome}: ${preco}, pronto em ${s.tempo}`; }));
+$('#copiar').addEventListener('click', async () => {
+  const { s, preco, porte } = escolha();
+  try { await navigator.clipboard.writeText(`Oi! Quero marcar ${s.nome.toLowerCase()} para um ${porte}. Vi a estimativa de ${preco}. Qual o próximo horário?`); $('#aviso').textContent = 'Copiado. Agora é só colar na conversa.'; }
+  catch { $('#aviso').textContent = 'Não deu para copiar neste navegador.'; }
+});
+atualizar();
+
+if (mov) {
+  const olho = new IntersectionObserver((es) => es.forEach((e) => { if (e.intersectionRatio >= (e.target.matches('.grow') ? .22 : .35)) { e.target.classList.add('go'); olho.unobserve(e.target); } }), { threshold: [.22, .35] });
+  document.querySelectorAll('.in, .step, .grow').forEach((el) => olho.observe(el));
+
+  // scroll: foto do topo desliza
+  const topo = $('.hero'), limita = (n) => Math.min(1, Math.max(0, n));
+  let pedido = false;
+  const rolar = () => {
+    pedido = false;
+    if (scrollY < innerHeight) topo.style.setProperty('--drift', scrollY * .28 + 'px');
+  };
+  addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(rolar); } }, { passive: true });
+  rolar();
+
+  // luz que segue o mouse na lataria
+  const luz = $('.lamp');
+  topo.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const q = topo.getBoundingClientRect(); luz.style.opacity = 1; luz.style.transform = `translate(${e.clientX - q.left}px,${e.clientY - q.top}px)`; });
+  topo.addEventListener('pointerleave', () => { luz.style.opacity = 0; });
+
+  // carro sujo: o mouse ou o dedo limpa
+  const lava = $('.wash'), tela = $('.dirt'), c = tela.getContext('2d'), COLS = 16, LINS = 9;
+  let W, H, ultimo = null, limpas = new Set(), pronto = false, mexeu = false;
+  if (matchMedia('(pointer:coarse)').matches) $('.hint').textContent = 'Passe o dedo de lado e limpe o carro';
+  function sujar() {
+    if (pronto) return;
+    W = tela.width = lava.clientWidth; H = tela.height = lava.clientHeight; limpas.clear(); ultimo = null;
+    let semente = 7; const a = () => (semente = semente * 16807 % 2147483647) / 2147483647;
+    c.globalCompositeOperation = 'source-over';
+    c.fillStyle = 'rgb(74 62 48 / .9)'; c.fillRect(0, 0, W, H);
+    for (let i = 0; i < 260; i++) { const x = a() * W, y = a() * H, z = 30 + a() * 170, g = c.createRadialGradient(x, y, 0, x, y, z), cor = a() > .5 ? '122 102 78' : '44 36 28'; g.addColorStop(0, `rgb(${cor} / .26)`); g.addColorStop(1, `rgb(${cor} / 0)`); c.fillStyle = g; c.fillRect(x - z, y - z, z * 2, z * 2); }
+    for (let i = 0; i < W * H / 260; i++) { c.fillStyle = a() > .55 ? 'rgb(150 128 100 / .35)' : 'rgb(26 20 14 / .4)'; c.beginPath(); c.arc(a() * W, a() * H, .4 + a() ** 6 * 5, 0, 7); c.fill(); }
+    for (let i = 0; i < W / 34; i++) { const x = a() * W, y = a() * H * .7, h = 60 + a() * H * .4, g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, 'rgb(28 22 16 / 0)'); g.addColorStop(1, 'rgb(28 22 16 / .4)'); c.fillStyle = g; c.fillRect(x, y, 1 + a() * 4, h); }
+  }
+  function limpar(x, y) {
+    if (pronto) return;
+    const raio = Math.max(54, W * .062), de = ultimo || { x, y }, passos = Math.ceil(Math.hypot(x - de.x, y - de.y) / (raio * .22)) || 1;
+    c.globalCompositeOperation = 'destination-out';
+    for (let i = 1; i <= passos; i++) { const px = de.x + (x - de.x) * i / passos, py = de.y + (y - de.y) * i / passos, g = c.createRadialGradient(px, py, raio * .45, px, py, raio); g.addColorStop(0, 'rgb(0 0 0 / .75)'); g.addColorStop(1, 'rgb(0 0 0 / 0)'); c.fillStyle = g; c.fillRect(px - raio, py - raio, raio * 2, raio * 2); limpas.add(Math.floor(px / W * COLS) + ',' + Math.floor(py / H * LINS)); }
+    ultimo = { x, y };
+    if (limpas.size > COLS * LINS * .36) { pronto = true; lava.classList.add('clean'); $('.hint').textContent = 'Brilhando de novo'; }
+  }
+  lava.addEventListener('pointermove', (e) => { mexeu = true; const q = lava.getBoundingClientRect(); limpar(e.clientX - q.left, e.clientY - q.top); });
+  lava.addEventListener('pointerleave', () => { ultimo = null; });
+  sujar();
+  let largura = innerWidth; addEventListener('resize', () => { if (innerWidth !== largura) { largura = innerWidth; sujar(); } });
+  // uma passada de demonstracao para a pessoa entender
+  new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return; o.disconnect(); const t0 = performance.now();
+    (function passada(t) { const p = limita((t - t0 - 350) / 1300); if (mexeu || pronto) return; if (p > 0) limpar(W * (.42 + .5 * p), H * (.34 + .09 * Math.sin(p * 9))); if (p < 1) requestAnimationFrame(passada); else ultimo = null; })(t0);
+  }, { threshold: .6 }).observe(lava);
+}
+</script>
+</body>
+</html>
